@@ -1,0 +1,17 @@
+# залежності та збірка
+node_modules/
+dist/
+# локальна копія даних mock-API (створюється під час роботи)
+frontend/mock-api/db.runtime.json
+# база даних backend (створюється під час запуску)
+backend/data/
+# секрети та локальні файли
+.env
+*.db
+# майбутні Python-тести
+.venv/
+__pycache__/
+.pytest_cache/
+reports/
+*.log
+.DS_Store
