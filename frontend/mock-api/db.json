@@ -1,0 +1,20 @@
+{
+  "suites": [
+    { "id": 1, "name": "Authorization", "description": "Вхід користувача в систему" },
+    { "id": 2, "name": "Catalog", "description": "Перегляд і сортування товарів" },
+    { "id": 3, "name": "Cart", "description": "Робота з кошиком" }
+  ],
+  "testcases": [
+    { "id": 1, "code": "TC-AUTH-01", "title": "Успішний вхід із коректними даними", "suiteId": 1, "priority": "high", "active": true },
+    { "id": 2, "code": "TC-AUTH-02", "title": "Вхід із некоректними даними (параметризований)", "suiteId": 1, "priority": "high", "active": true },
+    { "id": 3, "code": "TC-AUTH-03", "title": "Вхід заблокованого користувача", "suiteId": 1, "priority": "medium", "active": true },
+    { "id": 4, "code": "TC-CART-01", "title": "Додавання товару до кошика", "suiteId": 3, "priority": "high", "active": true },
+    { "id": 5, "code": "TC-CART-02", "title": "Видалення товару з кошика", "suiteId": 3, "priority": "medium", "active": true },
+    { "id": 6, "code": "TC-CAT-01", "title": "Сортування товарів за ціною", "suiteId": 2, "priority": "low", "active": false }
+  ],
+  "runs": [
+    { "id": 1, "startedAt": "2026-12-10T10:00:00", "finishedAt": "2026-12-10T10:00:19", "browser": "chrome", "trigger": "local", "headless": false, "baseUrl": "https://www.saucedemo.com", "total": 8, "passed": 6, "failed": 1, "skipped": 1 },
+    { "id": 2, "startedAt": "2026-12-11T09:30:00", "finishedAt": "2026-12-11T09:30:21", "browser": "firefox", "trigger": "ci", "headless": true, "baseUrl": "https://www.saucedemo.com", "total": 8, "passed": 6, "failed": 1, "skipped": 1 },
+    { "id": 3, "startedAt": "2026-12-12T18:15:00", "finishedAt": "2026-12-12T18:15:17", "browser": "chrome", "trigger": "ci", "headless": true, "baseUrl": "https://www.saucedemo.com", "total": 8, "passed": 6, "failed": 1, "skipped": 1 }
+  ]
+}
