@@ -30,7 +30,8 @@ npm run db:reset   # видалити базу (створиться занов�
 | POST | /api/testcases | tester, admin | 201 | 400, 401, 403, 409 |
 | PUT / PATCH | /api/testcases/:id | tester, admin | 200 | 400, 401, 403, 404, 409 |
 | DELETE | /api/testcases/:id | admin | 204 | 401, 403, 404, 409 |
-| GET | /api/runs, /api/runs/:id | всі | 200 | 400, 404 |
+| GET | /api/runs, /api/runs/:id (`?rate=executed\|strict`, лаб. 12) | всі | 200 | 400, 404 |
+| GET | /api/audit (журнал змін, лаб. 12) | admin | 200 | 401, 403 |
 
 Формат помилки: `{ "status": 404, "message": "Тест-кейс не знайдено.", "error": "…", "details": {…} }`.
 

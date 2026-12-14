@@ -18,6 +18,8 @@ export function buildRoutes({ controllers: c }) {
     { method: 'PATCH', path: '/api/testcases/:id', auth: true, roles: writers, handler: c.testCases.patch },
     { method: 'DELETE', path: '/api/testcases/:id', auth: true, roles: ['admin'], handler: c.testCases.remove },
 
+    { method: 'GET', path: '/api/audit', auth: true, roles: ['admin'], handler: c.audit.list },
+
     { method: 'GET', path: '/api/runs', handler: c.runs.list },
     { method: 'GET', path: '/api/runs/:id', handler: c.runs.get },
   ];

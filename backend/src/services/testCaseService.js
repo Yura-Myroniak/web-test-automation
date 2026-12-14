@@ -30,7 +30,12 @@ function parseFilters(query) {
   return filters;
 }
 
-export function createTestCaseService({ testCases, suites }) {
+// events — видавець подій (Observer): після успішної зміни повідомляє підписаних спостерігачів.
+// Сервіс не знає, хто саме підписаний (аудит, журнал, у майбутньому — сповіщення).
+export function createTestCaseService({ testCases, suites }, events) {
+  const publish = (type, testCase, actor) =>
+    events.publish({ type, entityId: testCase.id, entityCode: testCase.code, actor: actor?.username ?? 'system' });
+
   const requireExisting = (id) => {
     const found = testCases.findById(id);
     if (!found) throw notFound('Тест-кейс не знайдено.');
@@ -51,16 +56,18 @@ export function createTestCaseService({ testCases, suites }) {
 
     get: (id) => requireExisting(parseId(id)),
 
-    create(data) {
+    create(data, { actor } = {}) {
       const { errors, clean } = validateTestCase(data);
       if (Object.keys(errors).length) failValidation(errors);
       ensureSuiteExists(clean.suiteId);
       ensureCodeFree(clean.code);
-      return testCases.create(clean);
+      const created = testCases.create(clean);
+      publish('testcase.created', created, actor);
+      return created;
     },
 
     // PUT — повна заміна, PATCH — часткове оновлення (partial = true)
-    update(rawId, data, { partial = false } = {}) {
+    update(rawId, data, { partial = false, actor } = {}) {
       const id = parseId(rawId);
       const current = requireExisting(id);
       const { errors, clean } = validateTestCase(data, { partial });
@@ -68,16 +75,19 @@ export function createTestCaseService({ testCases, suites }) {
       const next = { ...current, ...clean };
       if (clean.suiteId !== undefined) ensureSuiteExists(next.suiteId);
       if (clean.code !== undefined) ensureCodeFree(next.code, id);
-      return testCases.update(id, next);
+      const updated = testCases.update(id, next);
+      publish('testcase.updated', updated, actor);
+      return updated;
     },
 
-    remove(rawId) {
+    remove(rawId, { actor } = {}) {
       const id = parseId(rawId);
-      requireExisting(id);
+      const existing = requireExisting(id);
       // Бізнес-правило: історію прогонів не можна втратити, тому такий тест-кейс видаляти заборонено
       if (testCases.countResults(id) > 0)
         throw conflict('Неможливо видалити тест-кейс, що має результати прогонів. Вимкніть його (active = false).');
       testCases.delete(id);
+      publish('testcase.deleted', existing, actor);
     },
   };
 }

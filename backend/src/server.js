@@ -8,7 +8,7 @@ import { createLogger } from './middleware/logger.js';
 const config = loadConfig();
 const logger = createLogger(config.logRequests);
 const db = openDatabase(config.dbFile);
-const container = createContainer(db, config);
+const container = createContainer(db, config, logger);
 
 // Службові облікові записи для демонстрації (змініть паролі через змінні середовища)
 await container.services.auth.ensureUser('admin', config.adminPassword, 'admin');

@@ -5,7 +5,7 @@ import { DatabaseSync } from 'node:sqlite';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repoDbDir = path.resolve(here, '../../../db'); // скрипти БД з лабораторної роботи № 5
-const usersSql = path.resolve(here, '../../sql/users.sql');
+const sqlDir = path.resolve(here, '../../sql'); // users.sql (лаб. 8-10), audit.sql (лаб. 12)
 
 const read = (file) => fs.readFileSync(file, 'utf8');
 
@@ -21,6 +21,7 @@ export function openDatabase(file) {
     db.exec(read(path.join(repoDbDir, 'schema.sql')));
     db.exec(read(path.join(repoDbDir, 'seed.sql')));
   }
-  db.exec(read(usersSql));
+  db.exec(read(path.join(sqlDir, 'users.sql')));
+  db.exec(read(path.join(sqlDir, 'audit.sql')));
   return db;
 }
