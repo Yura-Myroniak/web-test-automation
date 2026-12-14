@@ -12,7 +12,12 @@ export function createTestCaseRepository(db) {
       if (suiteId !== undefined) (where.push('suite_id = ?'), params.push(suiteId));
       if (priority !== undefined) (where.push('priority = ?'), params.push(priority));
       if (active !== undefined) (where.push('is_active = ?'), params.push(active ? 1 : 0));
-      if (q) (where.push('(code LIKE ? OR title LIKE ?)'), params.push(`%${q}%`, `%${q}%`));
+      if (q) {
+        // Спецсимволи LIKE (% _ \) екрануємо, щоб пошук «%» шукав саме символ, а не «все»
+        const pattern = `%${q.replace(/[\\%_]/g, '\\$&')}%`;
+        where.push("(code LIKE ? ESCAPE '\\' OR title LIKE ? ESCAPE '\\')");
+        params.push(pattern, pattern);
+      }
       const sql = `${SELECT}${where.length ? ` WHERE ${where.join(' AND ')}` : ''} ORDER BY case_id`;
       return db.prepare(sql).all(...params).map(toModel);
     },

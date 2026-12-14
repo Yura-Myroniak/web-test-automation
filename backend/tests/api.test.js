@@ -66,6 +66,12 @@ describe('Автентифікація', () => {
     assert.ok(r.body.details.password);
   });
 
+  it('логін нечутливий до регістру: повторна реєстрація STUDENT → 409 (DEF-002)', async () => {
+    await api.call('POST', '/auth/register', { body: { username: 'student', password: 'Student123' } });
+    const r = await api.call('POST', '/auth/register', { body: { username: 'STUDENT', password: 'Student123' } });
+    assert.equal(r.status, 409);
+  });
+
   it('вхід із правильними даними → токен', async () => {
     const r = await api.call('POST', '/auth/login', { body: { username: 'student1', password: 'Passw0rd123' } });
     assert.equal(r.status, 200);
@@ -157,6 +163,12 @@ describe('Тест-кейси: читання', () => {
     const r = await api.call('GET', "/testcases?q=' OR 1=1 --");
     assert.equal(r.status, 200);
     assert.equal(r.body.length, 0);
+  });
+
+  it('пошук «%» і «_» шукає символ, а не будь-які записи (DEF-001)', async () => {
+    assert.equal((await api.call('GET', '/testcases?q=%25')).body.length, 0);
+    assert.equal((await api.call('GET', '/testcases?q=_')).body.length, 0);
+    assert.equal((await api.call('GET', '/testcases?q=tc-auth')).body.length, 3);
   });
 
   it('GET /testcases/1 → 200; /999 → 404; /abc → 400', async () => {

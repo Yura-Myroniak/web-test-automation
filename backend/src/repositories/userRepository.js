@@ -3,7 +3,8 @@ const toModel = (row) => (row ? { ...row } : null);
 export function createUserRepository(db) {
   const SELECT = 'SELECT user_id AS id, username, password_hash AS passwordHash, role FROM users';
   return {
-    findByUsername: (username) => toModel(db.prepare(`${SELECT} WHERE username = ?`).get(username)),
+    // Логін нечутливий до регістру: Tester і tester — один користувач (виправлення дефекту DEF-002)
+    findByUsername: (username) => toModel(db.prepare(`${SELECT} WHERE username = ? COLLATE NOCASE`).get(username)),
     findById: (id) => toModel(db.prepare(`${SELECT} WHERE user_id = ?`).get(id)),
     create({ username, passwordHash, role }) {
       const result = db
