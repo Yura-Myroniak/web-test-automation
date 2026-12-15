@@ -52,7 +52,8 @@ class BasePage:
         """Очищення через Ctrl+A та Delete: для керованих полів React надійніше, ніж element.clear()."""
         el = self.find(locator)
         el.click()
-        el.send_keys(Keys.chord(Keys.CONTROL, "a"), Keys.DELETE)
+        el.send_keys(Keys.CONTROL + "a")  # виділити все (модифікатор діє лише в межах одного виклику)
+        el.send_keys(Keys.DELETE)
         if text:
             el.send_keys(text)
 
